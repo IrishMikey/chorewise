@@ -47,7 +47,10 @@ export function CurrentWeekCard({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-sm text-muted-foreground">This week</CardTitle>
+        <CardTitle className="flex items-center gap-1.5">
+          <CalendarIcon className="size-4 text-muted-foreground" />
+          This week
+        </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {currentMembers.length > 0 ? (

@@ -32,7 +32,13 @@ export default function SettingsPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Button variant="ghost" size="sm" className="self-start" render={<Link href="/dashboard" />}>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="self-start"
+        nativeButton={false}
+        render={<Link href="/dashboard" />}
+      >
         <ArrowLeftIcon /> Back
       </Button>
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { HomeIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -66,7 +67,10 @@ export function HouseholdSettingsForm({ household }: { household: HouseholdRow }
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Household</CardTitle>
+        <CardTitle className="flex items-center gap-1.5">
+          <HomeIcon className="size-4 text-muted-foreground" />
+          Household
+        </CardTitle>
         <CardDescription>Name, timezone and reminder schedule.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">

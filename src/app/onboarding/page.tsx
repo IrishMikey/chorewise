@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Card,
@@ -34,6 +35,11 @@ function OnboardingForm() {
   const [joinDisplayName, setJoinDisplayName] = useState("");
   const [creating, setCreating] = useState(false);
   const [joining, setJoining] = useState(false);
+  const [step, setStep] = useState<"form" | "reminders">("form");
+  const [newHouseholdId, setNewHouseholdId] = useState<string | null>(null);
+  const [dailyEnabled, setDailyEnabled] = useState(true);
+  const [dailyTime, setDailyTime] = useState("19:00");
+  const [savingReminders, setSavingReminders] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -62,6 +68,32 @@ function OnboardingForm() {
       toast.error(data.error ?? "Failed to create household");
       return;
     }
+    setNewHouseholdId(data.householdId);
+    setStep("reminders");
+  }
+
+  async function handleFinishReminders() {
+    if (!newHouseholdId) return;
+    setSavingReminders(true);
+    const res = await fetch("/api/household", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        householdId: newHouseholdId,
+        dailyReminderEnabled: dailyEnabled,
+        dailyReminderTime: dailyTime,
+      }),
+    });
+    setSavingReminders(false);
+    if (!res.ok) {
+      toast.error("Failed to save reminder settings");
+      return;
+    }
+    router.push("/dashboard");
+    router.refresh();
+  }
+
+  function handleSkipReminders() {
     router.push("/dashboard");
     router.refresh();
   }
@@ -84,10 +116,46 @@ function OnboardingForm() {
     router.refresh();
   }
 
+  if (step === "reminders") {
+    return (
+      <div className="flex min-h-svh flex-col items-center justify-center gap-6 p-6">
+        <Card className="w-full max-w-sm">
+          <CardHeader>
+            <p className="text-xs font-medium text-muted-foreground">Step 3</p>
+            <CardTitle>Set up reminders</CardTitle>
+            <CardDescription>Get a daily nudge to check the rota. You can change this anytime in Settings.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <Label htmlFor="onboarding-daily-enabled">Daily reminder</Label>
+              <Switch id="onboarding-daily-enabled" checked={dailyEnabled} onCheckedChange={setDailyEnabled} />
+            </div>
+            {dailyEnabled && (
+              <Input
+                type="time"
+                value={dailyTime}
+                onChange={(e) => setDailyTime(e.target.value)}
+                className="w-fit"
+              />
+            )}
+            <Button onClick={handleFinishReminders} disabled={savingReminders} className="w-full">
+              {savingReminders && <Loader2Icon className="animate-spin" />}
+              Continue to dashboard
+            </Button>
+            <Button variant="ghost" className="w-full" onClick={handleSkipReminders}>
+              Skip for now
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 p-6">
       <Card className="w-full max-w-sm">
         <CardHeader>
+          <p className="text-xs font-medium text-muted-foreground">Step 2</p>
           <CardTitle>Welcome to Rotawise</CardTitle>
           <CardDescription>Create a household or join one with an invite code.</CardDescription>
         </CardHeader>

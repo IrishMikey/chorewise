@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useHousehold } from "@/lib/household-context";
 import { useHouseholdData } from "@/hooks/use-household-data";
 import { enqueueAction } from "@/lib/offline-queue";
+import { DashboardSummary } from "@/components/rota/dashboard-summary";
 import { CurrentWeekCard } from "@/components/rota/current-week-card";
 import { TaskList } from "@/components/rota/task-list";
 import { SuppliesList } from "@/components/rota/supplies-list";
@@ -101,6 +102,7 @@ export default function DashboardPage() {
           Showing your last synced data
         </p>
       )}
+      <DashboardSummary householdName={household.name} tasks={tasks} members={members} />
       <CurrentWeekCard household={household} members={members} rotationWeeks={rotationWeeks} />
       <PushPermissionPrompt householdId={householdId} />
       <TaskList tasks={tasks} members={members} onToggle={handleToggleTask} />

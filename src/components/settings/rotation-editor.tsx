@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { MinusIcon, PlusIcon } from "lucide-react";
+import { MinusIcon, PlusIcon, RepeatIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -87,7 +87,10 @@ export function RotationEditor({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Rotation</CardTitle>
+        <CardTitle className="flex items-center gap-1.5">
+          <RepeatIcon className="size-4 text-muted-foreground" />
+          Rotation
+        </CardTitle>
         <CardDescription>Assign any combination of members to each week. The pattern repeats.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">

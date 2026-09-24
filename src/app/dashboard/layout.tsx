@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getSelectedHouseholdId } from "@/lib/current-household";
 import { HouseholdProvider, type HouseholdSummary } from "@/lib/household-context";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { BottomTabBar } from "@/components/layout/bottom-tab-bar";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -46,9 +47,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
     >
       <div className="flex min-h-svh flex-col">
         <DashboardHeader />
-        <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-6 p-4 pb-24">
+        <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-6 px-5 py-4 pb-24">
           {children}
         </main>
+        <BottomTabBar />
       </div>
     </HouseholdProvider>
   );

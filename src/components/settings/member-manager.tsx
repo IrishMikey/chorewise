@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { CopyIcon, Trash2Icon, UserPlusIcon } from "lucide-react";
+import { CopyIcon, Trash2Icon, UserPlusIcon, UsersIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -64,7 +64,10 @@ export function MemberManager({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Members</CardTitle>
+        <CardTitle className="flex items-center gap-1.5">
+          <UsersIcon className="size-4 text-muted-foreground" />
+          Members
+        </CardTitle>
         <CardDescription>Invite people and manage who&apos;s in this household.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -87,7 +90,9 @@ export function MemberManager({
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                       <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction onClick={() => handleRemove(member.id)}>Remove</AlertDialogAction>
+                      <AlertDialogAction variant="destructive" onClick={() => handleRemove(member.id)}>
+                        Remove
+                      </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { ArrowDownIcon, ArrowUpIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, ListChecksIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -72,7 +72,10 @@ export function TaskManager({ householdId, tasks }: { householdId: string; tasks
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Tasks</CardTitle>
+        <CardTitle className="flex items-center gap-1.5">
+          <ListChecksIcon className="size-4 text-muted-foreground" />
+          Tasks
+        </CardTitle>
         <CardDescription>Add, reorder or remove household tasks.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">

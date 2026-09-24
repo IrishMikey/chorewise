@@ -38,7 +38,7 @@ export function ConnectivityProvider() {
   if (isOnline) return null;
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-1.5 bg-muted py-1 text-xs text-muted-foreground">
+    <div className="fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-1.5 border-b bg-muted py-1 text-xs text-muted-foreground">
       <WifiOffIcon className="size-3.5" />
       Offline — changes will sync when you&apos;re back
     </div>

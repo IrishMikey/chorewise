@@ -7,6 +7,8 @@ export type Json =
   | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
     PostgrestVersion: "14.5"
   }
@@ -225,6 +227,8 @@ export type Database = {
           household_id: string
           id: string
           item: string
+          notes: string
+          photo_urls: string[]
           running_low: boolean
           updated_at: string
           updated_by: string | null
@@ -234,6 +238,8 @@ export type Database = {
           household_id: string
           id?: string
           item: string
+          notes?: string
+          photo_urls?: string[]
           running_low?: boolean
           updated_at?: string
           updated_by?: string | null
@@ -243,6 +249,8 @@ export type Database = {
           household_id?: string
           id?: string
           item?: string
+          notes?: string
+          photo_urls?: string[]
           running_low?: boolean
           updated_at?: string
           updated_by?: string | null
@@ -276,6 +284,8 @@ export type Database = {
           interval_days: number | null
           last_reset_at: string
           name: string
+          notes: string
+          photo_urls: string[]
           sort_order: number
         }
         Insert: {
@@ -289,6 +299,8 @@ export type Database = {
           interval_days?: number | null
           last_reset_at?: string
           name: string
+          notes?: string
+          photo_urls?: string[]
           sort_order?: number
         }
         Update: {
@@ -302,6 +314,8 @@ export type Database = {
           interval_days?: number | null
           last_reset_at?: string
           name?: string
+          notes?: string
+          photo_urls?: string[]
           sort_order?: number
         }
         Relationships: [
