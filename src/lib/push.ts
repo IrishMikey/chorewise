@@ -21,14 +21,15 @@ export type PushPayload = {
 };
 
 /**
- * Sends a push payload to every subscription in a household, optionally
- * skipping one user (e.g. the member who triggered the activity). Prunes
+ * Sends a push payload to the subscriptions in a household. `onlyUserIds`
+ * limits it to those users; `excludeUserIds` skips users (e.g. the member
+ * who triggered the activity, or anyone who opted out). Prunes
  * subscriptions the push service reports as gone (404/410).
  */
 export async function notifyHousehold(
   householdId: string,
   payload: PushPayload,
-  options: { excludeUserId?: string } = {},
+  options: { onlyUserIds?: string[]; excludeUserIds?: string[] } = {},
 ) {
   ensureConfigured();
   const admin = createAdminClient();
@@ -38,12 +39,16 @@ export async function notifyHousehold(
     .select("id, endpoint, p256dh, auth, user_id")
     .eq("household_id", householdId);
 
-  if (options.excludeUserId) {
-    query = query.neq("user_id", options.excludeUserId);
+  if (options.onlyUserIds) {
+    if (options.onlyUserIds.length === 0) return;
+    query = query.in("user_id", options.onlyUserIds);
   }
 
-  const { data: subscriptions, error } = await query;
-  if (error || !subscriptions) return;
+  const { data: rows, error } = await query;
+  if (error || !rows) return;
+
+  const excluded = new Set(options.excludeUserIds ?? []);
+  const subscriptions = rows.filter((sub) => !excluded.has(sub.user_id));
 
   const staleIds: string[] = [];
 

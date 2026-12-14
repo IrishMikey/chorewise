@@ -7,7 +7,8 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
+// Google sign-in is disabled for now; restore with the block below.
+// import { Separator } from "@/components/ui/separator";
 import {
   Card,
   CardContent,
@@ -20,7 +21,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
+  // const [googleLoading, setGoogleLoading] = useState(false);
 
   async function handleMagicLink(e: React.FormEvent) {
     e.preventDefault();
@@ -38,18 +39,18 @@ export default function LoginPage() {
     setSent(true);
   }
 
-  async function handleGoogle() {
-    setGoogleLoading(true);
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
-    });
-    if (error) {
-      toast.error(error.message);
-      setGoogleLoading(false);
-    }
-  }
+  // async function handleGoogle() {
+  //   setGoogleLoading(true);
+  //   const supabase = createClient();
+  //   const { error } = await supabase.auth.signInWithOAuth({
+  //     provider: "google",
+  //     options: { redirectTo: `${window.location.origin}/auth/callback` },
+  //   });
+  //   if (error) {
+  //     toast.error(error.message);
+  //     setGoogleLoading(false);
+  //   }
+  // }
 
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 p-6">
@@ -64,10 +65,11 @@ export default function LoginPage() {
           <CardDescription>
             {sent
               ? "Check your inbox for a sign-in link."
-              : "Use your email or Google account to continue."}
+              : "Enter your email and we'll send you a sign-in link."}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
+          {/* Google sign-in disabled for now.
           <Button
             variant="outline"
             className="w-full"
@@ -87,6 +89,7 @@ export default function LoginPage() {
             <span className="text-xs text-muted-foreground">or</span>
             <Separator className="flex-1" />
           </div>
+          */}
 
           {sent ? (
             <p className="flex items-center justify-center gap-2 rounded-md border border-dashed p-4 text-sm text-muted-foreground">
@@ -119,6 +122,7 @@ export default function LoginPage() {
   );
 }
 
+/* Google sign-in disabled for now.
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" {...props}>
@@ -141,3 +145,4 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+*/

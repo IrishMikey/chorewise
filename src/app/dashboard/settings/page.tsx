@@ -8,16 +8,13 @@ import { RotationEditor } from "@/components/settings/rotation-editor";
 import { TaskManager } from "@/components/settings/task-manager";
 import { MemberManager } from "@/components/settings/member-manager";
 import { HouseholdSettingsForm } from "@/components/settings/household-settings-form";
+import { MyNotificationsForm } from "@/components/settings/my-notifications-form";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function SettingsPage() {
   const { householdId, role, memberId } = useHousehold();
   const { household, members, tasks, rotationWeeks, loading } = useHouseholdData(householdId);
-
-  if (role !== "admin") {
-    return <p className="text-center text-sm text-muted-foreground">Only the household admin can view settings.</p>;
-  }
 
   if (loading && !household) {
     return (
@@ -29,6 +26,7 @@ export default function SettingsPage() {
   }
 
   if (!household) return null;
+  const me = members.find((m) => m.id === memberId);
 
   return (
     <div className="flex flex-col gap-4">
@@ -36,10 +34,15 @@ export default function SettingsPage() {
         <ArrowLeftIcon /> Back
       </Button>
 
-      <RotationEditor household={household} members={members} rotationWeeks={rotationWeeks} />
-      <TaskManager householdId={householdId} tasks={tasks} />
-      <MemberManager householdId={householdId} members={members} currentMemberId={memberId} />
-      <HouseholdSettingsForm household={household} />
+      {me && <MyNotificationsForm key={me.id} member={me} />}
+      {role === "admin" && (
+        <>
+          <RotationEditor household={household} members={members} rotationWeeks={rotationWeeks} />
+          <TaskManager householdId={householdId} tasks={tasks} />
+          <MemberManager householdId={householdId} members={members} currentMemberId={memberId} />
+          <HouseholdSettingsForm household={household} />
+        </>
+      )}
     </div>
   );
 }

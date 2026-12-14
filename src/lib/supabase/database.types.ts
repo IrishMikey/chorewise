@@ -18,6 +18,11 @@ export type Database = {
           display_name: string
           household_id: string
           id: string
+          last_reminder_at: string | null
+          notify_on_completion: boolean
+          reminder_days: number[]
+          reminder_enabled: boolean
+          reminder_hour: number
           role: string
           user_id: string
         }
@@ -26,6 +31,11 @@ export type Database = {
           display_name: string
           household_id: string
           id?: string
+          last_reminder_at?: string | null
+          notify_on_completion?: boolean
+          reminder_days?: number[]
+          reminder_enabled?: boolean
+          reminder_hour?: number
           role: string
           user_id: string
         }
@@ -34,6 +44,11 @@ export type Database = {
           display_name?: string
           household_id?: string
           id?: string
+          last_reminder_at?: string | null
+          notify_on_completion?: boolean
+          reminder_days?: number[]
+          reminder_enabled?: boolean
+          reminder_hour?: number
           role?: string
           user_id?: string
         }

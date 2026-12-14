@@ -37,19 +37,29 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (error) throw new ApiError(500, error.message);
 
     if (checked) {
-      notifyHousehold(
-        task.household_id,
-        {
-          title: "ChoreWise",
-          body: `${member.display_name} just did the ${task.name} 🧹`,
-          url: "/dashboard",
-        },
-        { excludeUserId: user.id },
-      ).catch((err) => console.error("Failed to send activity push", err));
+      notifyOthers(task.household_id, user.id, `${member.display_name} just did the ${task.name} 🧹`).catch((err) =>
+        console.error("Failed to send activity push", err),
+      );
     }
 
     return NextResponse.json(data);
   } catch (err) {
     return errorResponse(err);
   }
+}
+
+/** Pushes everyone else in the household who hasn't turned completion alerts off. */
+async function notifyOthers(householdId: string, actorUserId: string, body: string) {
+  const admin = createAdminClient();
+  const { data: optedOut } = await admin
+    .from("household_members")
+    .select("user_id")
+    .eq("household_id", householdId)
+    .eq("notify_on_completion", false);
+
+  await notifyHousehold(
+    householdId,
+    { title: "ChoreWise", body, url: "/dashboard" },
+    { excludeUserIds: [actorUserId, ...(optedOut ?? []).map((m) => m.user_id)] },
+  );
 }

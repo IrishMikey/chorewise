@@ -17,7 +17,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function DashboardHeader() {
   const router = useRouter();
-  const { householdId, role, households } = useHousehold();
+  const { householdId, households } = useHousehold();
   const [switching, setSwitching] = useState(false);
 
   const current = households.find((h) => h.id === householdId);
@@ -67,12 +67,10 @@ export function DashboardHeader() {
 
       <div className="flex items-center gap-1">
         <ThemeToggle />
-        {role === "admin" && (
-          <Button variant="ghost" size="icon" render={<Link href="/dashboard/settings" />}>
-            <SettingsIcon />
-            <span className="sr-only">Settings</span>
-          </Button>
-        )}
+        <Button variant="ghost" size="icon" render={<Link href="/dashboard/settings" />}>
+          <SettingsIcon />
+          <span className="sr-only">Settings</span>
+        </Button>
         <Button variant="ghost" size="icon" onClick={signOut}>
           <LogOutIcon />
           <span className="sr-only">Sign out</span>

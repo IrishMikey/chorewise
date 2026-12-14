@@ -71,3 +71,27 @@ export function isMonthlyReminderDue(household: Household, now: Date = new Date(
 
   return !lastSent || lastSent.year !== parts.year || lastSent.month !== parts.month;
 }
+
+type MemberReminder = Pick<
+  Tables<"household_members">,
+  "reminder_enabled" | "reminder_hour" | "reminder_days" | "last_reminder_at"
+>;
+
+/**
+ * A member's own chore reminder: due once the household's local clock has
+ * reached their chosen hour, on one of their chosen weekdays (Monday=0),
+ * and not already sent that local day. The cron runs hourly, so a late run
+ * still sends the same day.
+ */
+export function isMemberReminderDue(member: MemberReminder, timezone: string, now: Date = new Date()): boolean {
+  if (!member.reminder_enabled) return false;
+
+  const parts = getLocalParts(now, timezone);
+  if (!member.reminder_days.includes(parts.weekday)) return false;
+  if (parts.hours < member.reminder_hour) return false;
+
+  const today = localDateKey(now, timezone);
+  const lastSent = member.last_reminder_at ? localDateKey(new Date(member.last_reminder_at), timezone) : null;
+
+  return !lastSent || daysBetween(today, lastSent) > 0;
+}

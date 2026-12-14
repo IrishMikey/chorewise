@@ -51,7 +51,7 @@ yarn dev
 
 1. Import the repo into Vercel.
 2. Add all the env vars above (Project Settings → Environment Variables) — including `CRON_SECRET`, which activates the automatic cron auth header.
-3. `vercel.json` already declares two cron jobs (`/api/cron/reset`, `/api/cron/reminders`) on a 15-minute schedule.
+3. The cron routes (`/api/cron/reset`, `/api/cron/reminders`) run hourly from GitHub Actions (`.github/workflows/cron.yml`), because Vercel Hobby only allows daily cron jobs. Set repo secret `CRON_SECRET` (same value as on Vercel) and repo variable `APP_URL`. `vercel.json` keeps a daily run as a backup.
    - **Hobby plan note:** Vercel's free tier limits cron job frequency (historically once/day). Both endpoints are idempotent and timezone-boundary-aware regardless of how often they're actually invoked — a coarser schedule just means resets/reminders land somewhat later than the exact boundary, not incorrectly. Tighten the schedule if you're on Pro.
 4. Deploy. Update the Supabase Auth redirect URLs and Google OAuth callback to match your production domain.
 
