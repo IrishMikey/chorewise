@@ -18,13 +18,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rotawise",
+  title: "ChoreWise",
   description: "Shared household cleaning rota",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Rotawise",
+    title: "ChoreWise",
   },
   icons: {
     icon: [

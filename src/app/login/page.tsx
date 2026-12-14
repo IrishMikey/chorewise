@@ -55,7 +55,7 @@ export default function LoginPage() {
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 p-6">
       <div className="flex items-center gap-2 text-lg font-semibold">
         <SprayCanIcon className="size-5 text-primary" />
-        Rotawise
+        ChoreWise
       </div>
 
       <Card className="w-full max-w-sm">

@@ -1,6 +1,6 @@
 {
-  "name": "Rotawise",
-  "short_name": "Rotawise",
+  "name": "ChoreWise",
+  "short_name": "ChoreWise",
   "description": "Shared household cleaning rota",
   "start_url": "/",
   "scope": "/",

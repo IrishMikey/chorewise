@@ -88,7 +88,7 @@ function OnboardingForm() {
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 p-6">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Welcome to Rotawise</CardTitle>
+          <CardTitle>Welcome to ChoreWise</CardTitle>
           <CardDescription>Create a household or join one with an invite code.</CardDescription>
         </CardHeader>
         <CardContent>

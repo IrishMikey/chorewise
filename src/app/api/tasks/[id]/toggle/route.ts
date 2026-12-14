@@ -40,7 +40,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       notifyHousehold(
         task.household_id,
         {
-          title: "Rotawise",
+          title: "ChoreWise",
           body: `${member.display_name} just did the ${task.name} 🧹`,
           url: "/dashboard",
         },

@@ -1,4 +1,4 @@
-// Rotawise service worker.
+// ChoreWise service worker.
 //
 // Next.js ships fingerprinted build assets, so we can't hardcode a precache
 // manifest without it going stale on every deploy. Instead we runtime-cache
@@ -9,7 +9,7 @@
 // household/tasks/supplies) is handled client-side via localStorage, not
 // here — see src/lib/offline-cache.ts.
 
-const RUNTIME_CACHE = "rotawise-runtime-v1";
+const RUNTIME_CACHE = "chorewise-runtime-v1";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -82,11 +82,11 @@ self.addEventListener("push", (event) => {
   try {
     payload = event.data.json();
   } catch {
-    payload = { title: "Rotawise", body: event.data.text() };
+    payload = { title: "ChoreWise", body: event.data.text() };
   }
 
   event.waitUntil(
-    self.registration.showNotification(payload.title ?? "Rotawise", {
+    self.registration.showNotification(payload.title ?? "ChoreWise", {
       body: payload.body,
       icon: "/icons/icon-192.png",
       badge: "/icons/icon-192.png",

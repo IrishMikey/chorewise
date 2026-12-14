@@ -1,6 +1,4 @@
-# Build: **Rotawise** — a shared household cleaning rota PWA
-
-> *Rotawise is a placeholder name — feel free to flag if something better fits, but use it consistently throughout for now.*
+# Build: **ChoreWise** — a shared household cleaning rota PWA
 
 Build a multi-tenant, installable Progressive Web App for households to share and track a cleaning rota. Any user can sign up, create a household, invite others, define their own rotation pattern and tasks, and tick things off with live sync between members.
 

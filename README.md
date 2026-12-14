@@ -1,4 +1,4 @@
-# Rotawise
+# ChoreWise
 
 A multi-tenant, installable PWA for households to share and track a cleaning rota: configurable member rotation, recurring tasks with auto-reset, a shared supplies list, and push reminders.
 

@@ -1,4 +1,4 @@
--- Rotawise initial schema
+-- ChoreWise initial schema
 -- All privileged writes happen server-side via the service role key (which
 -- bypasses RLS entirely), so the policies below only grant SELECT to
 -- authenticated household members. There are deliberately no browser-facing
