@@ -1,7 +1,7 @@
 "use client";
 
 /** Last-known-good snapshot of server data, read when a fetch fails offline. */
-const PREFIX = "rotawise:snapshot:";
+const PREFIX = "chorewise:snapshot:";
 
 export function saveSnapshot<T>(key: string, data: T): void {
   try {

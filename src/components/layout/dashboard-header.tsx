@@ -48,7 +48,7 @@ export function DashboardHeader() {
           render={<Button variant="ghost" className="max-w-[60vw] gap-1.5 px-2" disabled={switching} />}
         >
           <SprayCanIcon className="size-4 shrink-0 text-primary" />
-          <span className="truncate font-semibold">{current?.name ?? "Rotawise"}</span>
+          <span className="truncate font-semibold">{current?.name ?? "ChoreWise"}</span>
           {households.length > 1 && <ChevronsUpDownIcon className="size-3.5 shrink-0 text-muted-foreground" />}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-56">

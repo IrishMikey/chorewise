@@ -28,7 +28,7 @@ export async function GET(request: Request) {
 
         if ((outstanding?.length ?? 0) > 0) {
           await notifyHousehold(household.id, {
-            title: "Rotawise",
+            title: "ChoreWise",
             body:
               outstanding!.length === 1
                 ? "1 daily task still outstanding today"
@@ -64,7 +64,7 @@ export async function GET(request: Request) {
         }
 
         await notifyHousehold(household.id, {
-          title: "Rotawise — the week ahead",
+          title: "ChoreWise — the week ahead",
           body: `${names} on rota this week`,
           url: "/dashboard",
         });
@@ -82,7 +82,7 @@ export async function GET(request: Request) {
 
         if ((outstanding?.length ?? 0) > 0) {
           await notifyHousehold(household.id, {
-            title: "Rotawise — monthly tasks",
+            title: "ChoreWise — monthly tasks",
             body:
               outstanding!.length === 1
                 ? "1 monthly task due this month"

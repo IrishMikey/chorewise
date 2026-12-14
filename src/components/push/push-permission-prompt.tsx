@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { isIosNonStandalone, isPushSupported, subscribeToPush } from "@/lib/push-client";
 
-const DISMISS_KEY = "rotawise:push-prompt-dismissed";
+const DISMISS_KEY = "chorewise:push-prompt-dismissed";
 
 type Mode = "none" | "ios-add-to-home" | "prompt";
 
@@ -52,7 +52,7 @@ export function PushPermissionPrompt({ householdId }: { householdId: string }) {
         <div className="flex-1 text-sm">
           {mode === "ios-add-to-home" ? (
             <p>
-              To get reminders on this iPhone, add Rotawise to your Home Screen first: tap{" "}
+              To get reminders on this iPhone, add ChoreWise to your Home Screen first: tap{" "}
               <span className="font-medium">Share → Add to Home Screen</span>, then open it from there.
             </p>
           ) : (

@@ -5,7 +5,7 @@
  * once connectivity returns. Each queued action carries the endpoint to
  * POST to and the body to send — the caller decides what "toggle" means.
  */
-const QUEUE_KEY = "rotawise:offline-queue";
+const QUEUE_KEY = "chorewise:offline-queue";
 
 export type QueuedAction = {
   id: string;
