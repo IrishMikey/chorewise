@@ -1,0 +1,27 @@
+# Vercel Hobby only allows daily cron jobs, so the 15-minute schedule runs
+# here instead. Needs repo secret CRON_SECRET (same value as on Vercel) and
+# repo variable APP_URL (e.g. https://chorewise.vercel.app).
+name: Cron
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    if: ${{ vars.APP_URL != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        path: [reset, reminders]
+    steps:
+      - name: Call /api/cron/${{ matrix.path }}
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body -sS -m 60 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$APP_URL/api/cron/${{ matrix.path }}"
