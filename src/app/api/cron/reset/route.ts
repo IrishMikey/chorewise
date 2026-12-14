@@ -5,7 +5,7 @@ import { verifyCronSecret } from "@/lib/cron-auth";
 import { isTaskDueForReset } from "@/lib/task-reset";
 
 /**
- * Runs every 15 minutes (see .github/workflows/cron.yml) and, per household, un-checks any task
+ * Runs hourly (see .github/workflows/cron.yml) and, per household, un-checks any task
  * whose frequency boundary has been crossed since it was last reset — in
  * that household's own timezone. Idempotent: safe to run as often as the
  * cron actually fires.

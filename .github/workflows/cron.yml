@@ -1,11 +1,11 @@
-# Vercel Hobby only allows daily cron jobs, so the 15-minute schedule runs
+# Vercel Hobby only allows daily cron jobs, so the hourly schedule runs
 # here instead. Needs repo secret CRON_SECRET (same value as on Vercel) and
 # repo variable APP_URL (e.g. https://chorewise.vercel.app).
 name: Cron
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 jobs:

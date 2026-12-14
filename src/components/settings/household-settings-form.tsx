@@ -22,9 +22,6 @@ export function HouseholdSettingsForm({ household }: { household: HouseholdRow }
   const [name, setName] = useState(household.name);
   const [timezone, setTimezone] = useState(household.timezone);
 
-  const [dailyEnabled, setDailyEnabled] = useState(household.daily_reminder_enabled);
-  const [dailyTime, setDailyTime] = useState(household.daily_reminder_time.slice(0, 5));
-
   const [weeklyEnabled, setWeeklyEnabled] = useState(household.weekly_reminder_enabled);
   const [weeklyDay, setWeeklyDay] = useState(household.weekly_reminder_day);
   const [weeklyTime, setWeeklyTime] = useState(household.weekly_reminder_time.slice(0, 5));
@@ -44,8 +41,6 @@ export function HouseholdSettingsForm({ household }: { household: HouseholdRow }
         householdId: household.id,
         name,
         timezone,
-        dailyReminderEnabled: dailyEnabled,
-        dailyReminderTime: dailyTime,
         weeklyReminderEnabled: weeklyEnabled,
         weeklyReminderDay: weeklyDay,
         weeklyReminderTime: weeklyTime,
@@ -67,7 +62,7 @@ export function HouseholdSettingsForm({ household }: { household: HouseholdRow }
     <Card>
       <CardHeader>
         <CardTitle>Household</CardTitle>
-        <CardDescription>Name, timezone and reminder schedule.</CardDescription>
+        <CardDescription>Name, timezone and household-wide reminders.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         <div className="flex flex-col gap-1.5">
@@ -87,17 +82,7 @@ export function HouseholdSettingsForm({ household }: { household: HouseholdRow }
 
         <div className="flex flex-col gap-3 border-t pt-4">
           <div className="flex items-center justify-between">
-            <Label htmlFor="daily-enabled">Daily reminder</Label>
-            <Switch id="daily-enabled" checked={dailyEnabled} onCheckedChange={setDailyEnabled} />
-          </div>
-          {dailyEnabled && (
-            <Input type="time" value={dailyTime} onChange={(e) => setDailyTime(e.target.value)} className="w-fit" />
-          )}
-        </div>
-
-        <div className="flex flex-col gap-3 border-t pt-4">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="weekly-enabled">Weekly reminder</Label>
+            <Label htmlFor="weekly-enabled">Weekly rota reminder</Label>
             <Switch id="weekly-enabled" checked={weeklyEnabled} onCheckedChange={setWeeklyEnabled} />
           </div>
           {weeklyEnabled && (

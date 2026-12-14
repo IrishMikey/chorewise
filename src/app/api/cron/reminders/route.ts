@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { errorResponse } from "@/lib/api-auth";
 import { verifyCronSecret } from "@/lib/cron-auth";
-import { isDailyReminderDue, isMonthlyReminderDue, isWeeklyReminderDue } from "@/lib/reminders";
+import { isMemberReminderDue, isMonthlyReminderDue, isWeeklyReminderDue } from "@/lib/reminders";
 import { getCurrentPatternIndex } from "@/lib/rotation";
 import { notifyHousehold } from "@/lib/push";
 
@@ -18,26 +18,36 @@ export async function GET(request: Request) {
     const sent = { daily: 0, weekly: 0, monthly: 0 };
 
     for (const household of households ?? []) {
-      if (isDailyReminderDue(household, now)) {
+      const { data: members } = await admin
+        .from("household_members")
+        .select("id, user_id, reminder_enabled, reminder_hour, reminder_days, last_reminder_at")
+        .eq("household_id", household.id);
+      const due = (members ?? []).filter((m) => isMemberReminderDue(m, household.timezone, now));
+
+      if (due.length > 0) {
         const { data: outstanding } = await admin
           .from("tasks")
           .select("id")
           .eq("household_id", household.id)
           .eq("frequency", "daily")
           .eq("checked", false);
+        const count = outstanding?.length ?? 0;
 
-        if ((outstanding?.length ?? 0) > 0) {
-          await notifyHousehold(household.id, {
-            title: "ChoreWise",
-            body:
-              outstanding!.length === 1
-                ? "1 daily task still outstanding today"
-                : `${outstanding!.length} daily tasks still outstanding today`,
-            url: "/dashboard",
-          });
+        for (const member of due) {
+          if (count > 0) {
+            await notifyHousehold(
+              household.id,
+              {
+                title: "ChoreWise",
+                body: count === 1 ? "1 daily chore still to do today" : `${count} daily chores still to do today`,
+                url: "/dashboard",
+              },
+              { onlyUserIds: [member.user_id] },
+            );
+          }
+          await admin.from("household_members").update({ last_reminder_at: now.toISOString() }).eq("id", member.id);
+          sent.daily++;
         }
-        await admin.from("households").update({ last_daily_reminder_at: now.toISOString() }).eq("id", household.id);
-        sent.daily++;
       }
 
       if (isWeeklyReminderDue(household, now)) {
