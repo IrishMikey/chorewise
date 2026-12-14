@@ -54,7 +54,7 @@ export default async function RootPage() {
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between p-6">
         <div className="flex items-center gap-2 text-lg font-semibold">
           <SprayCanIcon className="size-5 text-primary" />
-          Rotawise
+          ChoreWise
         </div>
         <Link href="/login" className={buttonVariants({ variant: "ghost" })}>
           Sign in
@@ -87,7 +87,7 @@ export default async function RootPage() {
       </main>
 
       <footer className="border-t py-6 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Rotawise
+        © {new Date().getFullYear()} ChoreWise
       </footer>
     </div>
   );
